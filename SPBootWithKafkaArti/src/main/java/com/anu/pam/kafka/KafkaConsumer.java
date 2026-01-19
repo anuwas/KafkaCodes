@@ -8,6 +8,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 
+import com.anu.pam.dto.User;
+
 /**
  * @author ambigo
  * 19-Jan-2026 12:39:08 am
@@ -21,6 +23,11 @@ public class KafkaConsumer {
 	@KafkaListener(topics = "myFirstTopic", groupId = "myConsumerGroup-1")
 	public void consumeMessage(String message) {
 		LOGGER.info("Consumed message: {}", message);
+	}
+	
+	@KafkaListener(topics = "myJsonFirstTopic", groupId = "myConsumerGroup-1")
+	public void consumeJsonMessage(User user) {
+		LOGGER.info("Consumed JSON message: {}", user.toString());
 	}
 
 }

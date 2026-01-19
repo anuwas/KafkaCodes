@@ -25,5 +25,13 @@ public class KafkaTopicConfig {
 				//.replicas(1) // we can specify number of replicas, default is 1 
 				.build();
 	}
+	
+	@Bean
+	public NewTopic myFirstJsonTopic() {
+		return TopicBuilder.name("myJsonFirstTopic")
+				//.partitions(3) // we can specify number of partitions, default is 1
+				//.replicas(1) // we can specify number of replicas, default is 1 
+				.build();
+	}
 
 }
